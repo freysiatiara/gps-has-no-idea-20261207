@@ -34,6 +34,10 @@ def main():
         os.makedirs(directory, exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(line + "\n")
+    with open(path, "r", encoding="utf-8", newline="\n") as handle:
+        written = handle.read()
+    if written != line + "\n":
+        raise ValueError("output read-back mismatch")
     os.chmod(path, 0o644)
 
 
